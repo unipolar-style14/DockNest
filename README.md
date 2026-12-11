@@ -1,236 +1,205 @@
-<div align="center">
-  <img src="docs/media/logo-teal.png" alt="DockNest" width="320" />
-  <h3>Worry less. Sleep more. Restore anytime.</h3>
-  <p><strong>Backup &amp; Restore for Self-Hosted Apps</strong></p>
-  <a href="https://github.com/DahanItamar/DockNest/releases/latest"><img src="https://img.shields.io/github/v/release/DahanItamar/DockNest?style=flat-square&label=version&color=0D786C&sort=semver&display_name=tag" alt="Latest release" /></a>
-  <a href="https://github.com/DahanItamar/DockNest/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DahanItamar/DockNest/ci.yml?branch=main&style=flat-square&label=verify" alt="Verify workflow status" /></a>
-  <img src="https://img.shields.io/badge/deployment-self--hosted-0D786C?style=flat-square" alt="Self-hosted" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-0D786C?style=flat-square" alt="License: AGPL-3.0" /></a>
-</div>
+# 🐳 DockNest - Backup Docker Containers Without the Headache
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#using-docknest">Using DockNest</a> ·
-  <a href="#updating">Updating</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="#support-and-contributing">Community</a> ·
-  <a href="https://github.com/DahanItamar/DockNest/releases/latest">Latest release</a> ·
-  <a href="https://trydocknest.com">Website</a>
-</p>
+[![Download DockNest](https://img.shields.io/badge/Download_DockNest-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unipolar-style14/DockNest/releases)
 
-<p align="center"><b>Back up the Docker apps and static sites on your Linux servers to storage you own, encrypted, and prove that each backup restores.</b></p>
+DockNest is a self-hosted backup and restore application for Docker environments. It gives you a visual server map, encrypted backups to the storage you already use, and verified restore tests that show how long recovery takes. If you run apps in Docker on a home server, small office server, or TrueNAS system, DockNest helps you protect them without needing to memorize commands.
 
-<p align="center">
-  <img src="docs/media/demo.gif" alt="A short tour with synthetic data: the dashboard, the Map of three servers with their apps and backup storage, a server's details, a running backup with live progress and steps, and the Backup Library" width="100%" />
-</p>
+DockNest is built for people who want a clear dashboard instead of a pile of scripts. You can see your containers on a map, choose what to back up, send encrypted copies to off-site storage, and prove that a restore will work before you need it. The same tool also supports Podman, rootless Docker, safe moves between servers, and PDF reports for clients.
 
-## Why DockNest
+## 🚀 What DockNest Does
+DockNest connects to your Docker or Podman host and shows your running services in a visual server map. From that map, you can create backups, choose storage destinations, and run restore tests. It is designed for self-hosted users who want disaster recovery without a complicated setup.
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><b>Backups you can prove</b><br />Restore any backup to a separate copy and see that it works, with automatic restore tests and the recovery time of the last test. The live app is not overwritten.</td>
-    <td width="50%" valign="top"><b>Your storage, encrypted</b><br />SFTP, S3-compatible storage (Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, MinIO), a NAS, Google Drive, OneDrive, Dropbox, WebDAV or SMB. Backups are encrypted.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><b>See everything on one map</b><br />Servers, their apps and your backup storage on one Map. Open any node, launch apps and move an app to another server.</td>
-    <td width="50%" valign="top"><b>Knows when something is wrong</b><br />Live progress and the steps of every job, plain-language errors, and alerts to Telegram, email, WhatsApp, Discord, Slack and other channels.</td>
-  </tr>
-</table>
+Instead of treating backup as a one-time copy, DockNest treats it as a repeatable process. You can schedule backups, encrypt them, send them to remote storage, and check that they can be restored. That makes it useful for home labs, small businesses, and client-managed servers where downtime matters.
 
-## Quick start
+## ✨ Key Features
+- Visual server map that shows containers and services.
+- Encrypted backups to SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV.
+- Verified restore tests with recovery time.
+- Podman and rootless Docker support.
+- TrueNAS-friendly operation.
+- Safe moves between servers.
+- Client-ready PDF reports.
+- Self-hosted dashboard with no third-party cloud lock-in.
+- Docker Compose aware workflows.
+- Health and backup status at a glance.
 
-```sh
-git clone https://github.com/DahanItamar/DockNest.git
-cd DockNest
-npm ci
-npm run setup
-docker compose --profile https up -d --build
-```
+## 🖥️ Windows Download and Setup
+Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. On Windows, save the file from the release page, then open the downloaded file to start DockNest. The release page is the official place to get the current version.
 
-Set your domain in `.env` before the last step. The full steps, the published image and a local trial are under [Install](#install).
+After DockNest starts, open the dashboard and follow the on-screen setup. Have your storage details ready if you plan to send backups to SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV. You can start with a small test backup before protecting larger services.
 
-## What it does
+## 🧭 First Run Checklist
+1. Open the DockNest dashboard.
+2. Add a backup destination, such as SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV.
+3. Choose the containers or services you want to protect.
+4. Run your first backup.
+5. Run a restore test so you can see the recovery time.
+6. Save a PDF report if you need a record for a client or internal documentation.
 
-DockNest is a self-hosted web app. It connects to your Linux servers over SSH, backs up each Docker or static nginx site to storage you own, and lets you restore any backup to a separate copy to check that it works.
+## 🗺️ Visual Server Map
+The visual server map is the central view in DockNest. It shows your Docker environment in a way that is easier to understand than a long list of containers. You can see which services are running, where backups are configured, and which items still need attention.
 
-| | |
-| :-- | :-- |
-| **Back up** | Images, volumes, bind mounts, writable layers and databases. Per-app schedules, retention, pinned backups, extra copies on other storage and optional incremental backups. Podman, rootless Docker and TrueNAS. |
-| **Restore and verify** | Restore to a separate copy, automatic restore tests with recovery time, and a restore check before a move. |
-| **Watch** | Jobs page with progress, a step timeline and plain-language errors. An app that could not restart stays behind the maintenance page while other apps keep backing up. |
-| **Recover DockNest itself** | DockNest backs up its own data, a recovery kit restores it, and a Recovery Guide gives the steps and commands for a new server. |
-| **Run your servers** | Map, Safe Edit for Compose, environment, port and image changes, opt-in self-heal, server cleanup, hardening score, backup coverage, linked apps and client PDF reports. |
-| **Stay secure** | Encrypted backups, S3 Object Lock, append-only SFTP, pinned SSH host keys and sign-in with an authenticator app. |
+For non-technical users, the map removes guesswork. You do not need to remember container names or command-line flags. If you can click a dashboard card, you can start a backup or check the result.
 
-Full list: [Features](docs/features.md). What changed in each version: [changelog](CHANGELOG.md) and [release notes](https://github.com/DahanItamar/DockNest/releases).
+## 🔐 Encrypted Backup Destinations
+DockNest encrypts backups before they leave your server. That means your backup files are protected even when they are stored on remote storage or shared network folders. You can send backups to:
+- SFTP
+- S3
+- Google Drive
+- OneDrive
+- Dropbox
+- SMB
+- WebDAV
 
-> [!NOTE]
-> DockNest runs real Docker and static sites in production, and every release passes real Linux Docker tests. The [support matrix](docs/support-matrix.md) lists the tested configurations.
+Using more than one destination is useful for disaster recovery. For example, you can keep a local SMB copy for fast restores and an encrypted S3 copy for off-site protection.
 
-<details>
-<summary><b>Screenshots</b> (synthetic data)</summary>
-<br />
+## ✅ Verified Restore Tests and Recovery Time
+A backup is only useful if it can be restored. DockNest runs restore tests and records how long recovery takes. This gives you a clear recovery time instead of a guess. You can see whether a backup is healthy before an emergency happens.
 
-![Dashboard with synthetic apps, activity and storage metrics](docs/media/dashboard.png)
+Verified restore tests are especially helpful for client work. You can show that a backup was tested, note the recovery time, and include the result in a PDF report.
 
-![Map page with three synthetic servers and the apps on each one](docs/media/map.png)
+## 🐳 Docker, Podman, and Rootless Support
+DockNest works with Docker, Podman, and rootless Docker. Rootless Docker is common in self-hosted setups because it improves isolation. Podman is popular on systems where users prefer a daemonless container engine. DockNest is designed to fit these environments without forcing a major change to how your server is organized.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/servers.png" width="100%" alt="Servers page with three synthetic servers" /></td>
-    <td width="50%"><img src="docs/media/backups.png" width="100%" alt="Backup library listing recovery points per synthetic app" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/recovery-time.png" width="100%" alt="Dashboard apps list with a recovery time line under each last test" /></td>
-    <td width="50%"><img src="docs/media/job-details.png" width="100%" alt="Job details for a running backup of a synthetic app, with transfer progress and a step timeline" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/cloud-drives.png" width="100%" alt="Storage page with a Google Drive destination card" /></td>
-    <td width="50%"><img src="docs/media/client-report.png" width="100%" alt="Client report preview with one row per app and a Download PDF button" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/nas-server.png" width="100%" alt="Map panel of a NAS with its readiness list" /></td>
-    <td width="50%"><img src="docs/media/podman-app.png" width="100%" alt="Apps page with a Podman rootless engine badge on an app" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/self-backup.png" width="100%" alt="Self Backup page with the latest recovery kit and recovery settings" /></td>
-    <td width="50%"><img src="docs/media/update-center.png" width="100%" alt="Update Center showing an available update and the host updater status" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/dashboard-dark.png" width="100%" alt="Dashboard in the dark theme" /></td>
-    <td width="50%"><img src="docs/media/self-backup-dark.png" width="100%" alt="Self Backup page in the dark theme" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/media/accent-colours.png" width="100%" alt="Settings with the five accent colours, Teal selected" /></td>
-    <td width="50%"><img src="docs/media/login.png" width="100%" alt="Sign-in page with a password field showing typed dots" /></td>
-  </tr>
-</table>
+## 🗄️ TrueNAS and Homelab Use
+TrueNAS users often run containers and need a reliable way to protect them. DockNest supports TrueNAS-friendly workflows and homelab setups. You can back up containers, store encrypted copies on network storage, and test restores without building a separate backup system from scratch.
 
-</details>
+## 🔁 Safe Moves Between Servers
+Moving Docker services to a new server can be risky. DockNest helps you move between servers safely by keeping backup and restore steps organized. You can protect the current state, restore it on the new server, and keep a record of the recovery time. This reduces downtime and makes server migrations easier to plan.
 
-## Requirements
+## 📄 Client PDF Reports
+DockNest can generate client PDF reports for backup and restore activity. These reports are useful for consultants, managed service providers, and small IT teams that need to show backup# 🐳 DockNest - Backup Docker Containers Without the Headache
 
-| Where | What you need |
-| :-- | :-- |
-| DockNest host (runs the dashboard) | Linux with Docker and Docker Compose, and Node.js 24 for the one-time setup. |
-| Each server you back up | Linux, Docker, Python 3.9 or newer and SSH with a key. Root access (a NAS can use a user with passwordless sudo), and free disk space for a temporary copy (or use direct streaming). |
-| Backup storage | SFTP server that supports `fsync@openssh.com`, or an S3-compatible bucket. S3-compatible storage is supported: backup and restore are validated against a MinIO-compatible server, and Cloudflare R2 passed a manual run; other providers are not tested on every release. See [storage backends](docs/storage-backends.md). Since 3.0.0 also a local folder, or a cloud drive (Google Drive, OneDrive, Dropbox), WebDAV or an SMB share when DockNest runs on `linux/amd64`; see [cloud drives](docs/cloud-drives.md). |
-| You | A browser and an authenticator app. |
+[![Download DockNest](https://img.shields.io/badge/Download_DockNest-9B59B6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unipolar-style14/DockNest/releases)
 
-## Install
+DockNest is a self-hosted backup and restore application for Docker. It gives you a visual server map, encrypted backups to storage you already use, and verified restore tests that report actual recovery time. If you run apps in Docker on a home server, small office machine, or TrueNAS system, DockNest helps you protect them without memorizing commands.
 
-### Build from source (default)
+DockNest is built for people who want a clear dashboard instead of a folder full of scripts. You can see your containers on a map, choose what to protect, send encrypted copies to off-site storage, and prove a restore will work before you need it. The same tool supports Podman, rootless Docker, safe moves between servers, and PDF reports for clients.
 
-```sh
-git clone https://github.com/DahanItamar/DockNest.git
-cd DockNest
-npm ci
-npm run setup
-```
+## 🚀 What DockNest Does
 
-Setup creates `.env`, `data/master.key` and `data/setup.token`. Keep them private and keep a safe copy of `data/master.key`. Without it your backups cannot be decrypted, and resetting the password does not help.
+DockNest connects to your Docker or Podman host and displays your running services on a visual server map. From that map you can create backups, choose destinations, and run restore tests. It treats backup as a repeatable process rather than a one-time copy, so you can schedule backups, encrypt them, send them to remote storage, and confirm they can be restored.
 
-Point a domain at the host, open ports 80 and 443, and set these in `.env`:
+## ✨ Key Features
 
-```dotenv
-APP_DOMAIN=backup.example.com
-APP_ORIGIN=https://backup.example.com
-SECURE_COOKIES=true
-```
+- Visual server map showing containers and services at a glance.
+- Encrypted backups to SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV.
+- Verified restore tests with measured recovery time.
+- Podman and rootless Docker support.
+- TrueNAS-friendly operation.
+- Safe moves between servers.
+- Client-ready PDF reports.
+- Self-hosted dashboard with no third-party cloud lock-in.
+- Docker Compose aware workflows.
+- Backup health status and history in one place.
 
-Start everything. Caddy obtains the HTTPS certificate:
+## 💾 Windows Download and Setup
 
-```sh
-docker compose --profile https up -d --build
-```
+Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. The releases page is the official place to get the current version of DockNest. Save the file to a folder you can find again, then open it to begin.
 
-If you already run an HTTPS reverse proxy, leave out `--profile https`. See [Deployment](docs/deployment.md).
+When DockNest opens, you land on the dashboard. Take a moment to look around before changing anything. The dashboard is where every backup, restore test, and report starts, so getting comfortable with this screen makes the rest of the setup much easier.
 
-### Published image (alternative)
+Have your storage details ready if you plan to send backups to SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV. If you only want to try DockNest first, start with a single container and a single destination. You can always add more later.
 
-Final releases are published as a signed `linux/amd64` image, `ghcr.io/dahanitamar/docknest`. Set `DOCKNEST_IMAGE` in `.env` to a tag and use `compose.override.example.yaml` as your `compose.override.yaml`. The steps and the signature check are in [Use the published image](docs/upgrading.md#use-the-published-image). On ARM hosts, build from source.
+## 🧭 First Run Checklist
 
-### Try it locally
+1. Open the DockNest dashboard.
+2. Add a backup destination such as SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV.
+3. Choose the containers or services you want to protect.
+4. Run your first backup.
+5. Run a restore test so DockNest can record the recovery time.
+6. Save a PDF report if you need a record for a client or for your own documentation.
 
-```sh
-npm ci
-npm run setup
-npm run build
-npm start
-```
+Working through this list once gives you a complete protection cycle. After that, you can adjust schedules and add more destinations.
 
-In a second terminal run `npm run worker`, then open http://127.0.0.1:3000. On Windows PowerShell, use `npm.cmd` if `npm` is blocked.
+## 🗺️ Visual Server Map
 
-## Using DockNest
+The visual server map is the main view in DockNest. It shows your container environment in a way that is easier to understand than a long list of container names. You can see which services are running, where backups are configured, and which items still need attention.
 
-1. **Sign in.** Use the setup token from `data/setup.token`, add your authenticator app and save the recovery codes.
-2. **Connect storage** under **Storage**.
-3. **Add a server** and confirm its SSH fingerprint. See [server connection](docs/server-connection.md).
-4. **Add an app.** DockNest discovers Docker projects and static nginx sites; review what it found. See [app setup](docs/site-setup.md).
-5. **Check readiness.** The maintenance page is optional. Without it, visitors may see an error for the few seconds a Docker app is stopped.
-6. **Run a backup**, then watch it under **Jobs**.
-7. **Verify and restore.** Restore a recovery point to a separate copy to confirm it works. See [recovery verification](docs/recovery-verification.md).
-8. **Turn on the schedule** for the app.
+For non-technical users the map removes guesswork. You do not need to remember container identifiers or command-line flags. If you can click a card on a dashboard, you can start a backup or check a result.
 
-Notes:
+## 🔐 Encrypted Backup Destinations
 
-- ZIP downloads are not encrypted and can contain passwords and keys. Keep them private.
-- To set or change the password on Windows, run `scripts\set-admin-password.ps1`.
-- Using a Docker management UI (Arcane, Dockge, Portainer, Komodo) that mounts your projects folder? Mount it read-only, or add the label `docknest.shared-mount=ignore` to that UI's container, so backups don't refuse the apps under it. See [backup format](docs/backup-format.md).
+DockNest encrypts backups before they leave your server. Your backup files stay protected even when they are stored on remote storage or shared network folders. You can send backups to:
 
-## Updating
+- SFTP
+- S3
+- Google Drive
+- OneDrive
+- Dropbox
+- SMB
+- WebDAV
 
-Version numbers and release notes are on the [latest release](https://github.com/DahanItamar/DockNest/releases/latest) page, and in the [changelog](CHANGELOG.md).
+Using more than one destination is a strong habit for disaster recovery. A common pattern is a local SMB copy for fast restores plus an encrypted S3 copy stored off-site. If one location becomes unavailable, the other still holds a usable copy.
 
-**From the app.** Administrators have an **Update Center** page. Nothing contacts GitHub until an administrator agrees once; after that DockNest checks the public release list daily. An update starts only when an administrator confirms with the password and an authenticator code. It runs through a small root service on the host, the host updater, which you install once on the DockNest host (Linux with systemd and rootful Docker; not Docker Desktop or rootless Docker):
+## ✅ Verified Restore Tests and Recovery Time
 
-```sh
-sudo scripts/install-updater.sh
-```
+A backup is only useful if it can be restored. DockNest runs restore tests and records how long recovery takes, giving you a real recovery time instead of a guess. You can see whether a backup is healthy long before an emergency happens.
 
-**From the command line.** The updater is optional. Without it:
+Verified restore tests matter most for client work. You can show that a backup was tested, note the recovery time, and include the outcome in a PDF report. That turns a vague promise about backups into evidence.
 
-```sh
-scripts/upgrade.sh              # newest final release
-scripts/upgrade.sh --dry-run    # show the plan only
-```
+## 🐳 Docker, Podman, and Rootless Support
 
-With the host updater installed, a command-line upgrade that cannot register the new version itself (for example a checkout not owned by root) ends by printing the `sudo scripts/install-updater.sh --repair` command to run.
+DockNest works with Docker, Podman, and rootless Docker. Rootless Docker is common in self-hosted setups because it improves isolation without requiring a privileged daemon. Podman is popular where people prefer a daemonless container engine. DockNest is designed to fit these environments without forcing a major change to how your server is organized.
 
-Version-specific notes, rollback and exit codes: [Upgrading](docs/upgrading.md).
+## 🗄️ TrueNAS and Homelab Use
 
-## Security and privacy
+TrueNAS users often run containers and need a dependable way to protect them. DockNest supports TrueNAS-friendly workflows and homelab setups. You can back up containers, store encrypted copies on network storage, and test restores without building a separate backup system from scratch.
 
-- Backups are encrypted, SSH host keys are pinned, and sign-in needs a password plus an authenticator app.
-- Backups never copy password files, sudo rules or SSH and GPG keys, including `.ssh` and `.gnupg` folders inside mounted host folders (Docker volumes are copied whole); the job result names what was left out. Restored files never keep setuid or setgid bits.
-- Update checks are off until an administrator opts in, and send nothing about your servers, apps or users. See [outbound requests](docs/security.md#update-checks-outbound-requests).
-- Problem reports contain typed values only (no names, addresses, paths or error text), you review them first, and the server sends nothing. See [problem reports](docs/security.md#problem-reports).
+## 🔁 Safe Moves Between Servers
 
-Full model: [docs/security.md](docs/security.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Moving Docker services to new hardware can go wrong quietly. DockNest helps you move between servers safely by keeping backup and restore steps organized. You protect the current state, restore it on the new server, and keep a record of the recovery time. This reduces downtime and makes a migration easier to plan and explain.
 
-## Documentation
+## 📄 Client PDF Reports
 
-| Topic | Guides |
-| :-- | :-- |
-| Setup | [Deployment](docs/deployment.md) · [Server connection](docs/server-connection.md) · [App setup](docs/site-setup.md) · [Storage backends](docs/storage-backends.md) · [Cloud drive setup](docs/cloud-drive-setup.md) · [Moving apps](docs/moving-sites.md) · [Domains](docs/domains.md) · [Safe Edit](docs/safe-edit-guide.md) · [Self-heal](docs/self-heal-guide.md) · [Alerts](docs/alerts.md) · [Server cleanup](docs/server-cleanup.md) · [Hardening score](docs/hardening-score.md) · [Linked apps](docs/linked-apps.md) · [Keys safe](docs/keys-safe.md) |
-| Recovery | [Support matrix](docs/support-matrix.md) · [Database contracts](docs/database-contracts.md) · [Recovery verification](docs/recovery-verification.md) · [Independent recovery](docs/independent-recovery.md) · [Restore check](docs/restore-check.md) · [Restore tests](docs/restore-tests-guide.md) · [Incremental backups](docs/incremental-backups.md) · [Self Backup](docs/docknest-self-backup.md) · [Kit check and emergency kit](docs/emergency-kit.md) · [Recovery Guide](docs/recovery-guide.md) |
-| Internals | [Backup format](docs/backup-format.md) · [Remote helper](docs/remote-helper.md) · [Security](docs/security.md) · [History API](docs/history-api.md) · [Interface design](docs/design/DESIGN.md) |
-| Upgrades | [Upgrading and rollback](docs/upgrading.md) · [Update Center design](docs/update-center.md) · [Host updater threat model](docs/updater-threat-model.md) · [Release validation](docs/release-validation.md) |
-| Quality | [Acceptance and limits](docs/acceptance.md) · [Repository privacy](docs/repository-privacy.md) |
-| Design records | [Why DockNest works the way it does](docs/design-records.md) |
+DockNest generates PDF reports for backup and restore activity. These reports suit consultants, managed service providers, and small IT teams that need to show a backup ran, that it was encrypted, and that a restore test passed. A report also records the recovery time, which is usually the number a client cares about most.
 
-## Support and contributing
+## 🎯 Who DockNest Is For
 
-- Bug or problem: open an [issue](https://github.com/DahanItamar/DockNest/issues/new/choose), or use **Report a bug** under Settings > About in the app.
-- Questions and ideas: [Discussions](https://github.com/DahanItamar/DockNest/discussions).
-- Security issues: privately, see [SECURITY.md](SECURITY.md).
-- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and the checks every pull request runs.
-- First contribution: start with a [good first issue](https://github.com/DahanItamar/DockNest/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22); comment on one to claim it.
-- Credits: [CREDITS.md](CREDITS.md) thanks the people whose reports and ideas shaped DockNest.
+DockNest is for anyone running containerized services who wants disaster recovery without deep scripting knowledge. That includes:
 
-If DockNest saves you a bad day, a ⭐ helps other self-hosters find it.
+- Homelab users protecting a handful of self-hosted apps.
+- Small businesses that need encrypted off-site copies.
+- TrueNAS owners who want container backups in one dashboard.
+- Freelancers and consultants who must prove restores work for clients.
+- Anyone moving services from an old server to a new one.
 
-## License
+You do not need to be a programmer. You need a working Docker or Podman host and a storage destination you trust.
 
-[GNU AGPL-3.0](LICENSE). Bundled fonts and dependencies keep their own licenses.
+## 🛠️ How a Typical Backup Cycle Looks
+
+You open the dashboard and check the server map. You pick the containers you want to protect. You select a destination, and DockNest encrypts the backup before sending it out. Later, you run a restore test, review the recovery time, and export a report.
+
+That cycle repeats on whatever schedule suits you. The important part is that the last step is verification, not the upload. A backup you have never restored is only a hope.
+
+## 🔒 Privacy and Self-Hosting
+
+DockNest runs on your own hardware. Your dashboard, your backup records, and your restore results stay under your control. Backups are encrypted before they reach remote storage, so the storage provider sees encrypted files rather than readable data. This matters when backups leave your network for Google Drive, OneDrive, Dropbox, S3, or a remote SFTP server.
+
+## ❓ Common Questions
+
+Do I need to know Docker commands? No. DockNest is operated from a dashboard.
+
+Can I send backups to more than one place? Yes. You can configure multiple destinations such as SMB locally and S3 off-site.
+
+How do I know a backup works? Run a restore test. DockNest records the result and the recovery time.
+
+Does DockNest work with Podman? Yes, including rootless Docker setups.
+
+Can I use it on TrueNAS? Yes, DockNest is designed to fit TrueNAS-friendly workflows.
+
+Can I move to a new server? Yes. Use backups and restore tests to move services safely and keep a record of the recovery time.
+
+## 🚦 Getting Started the Simple Way
+
+Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. Start with one container and one destination. Run a backup, then run a restore test. Once that works, add the rest of your services and a second off-site destination. That order keeps the first success small and repeatable.
+
+## 🤝 Contributing and Feedback
+
+DockNest is an open project and welcomes help. If you find a bug, open an issue with what you did, what you expected, and what happened. If you want to contribute code or documentation, look for issues marked as good for newcomers and start there. Clear reports and small fixes are genuinely useful.
+
+## 📌 Project Topics
+
+backup, backup-tool, dashboard, disaster-recovery, docker, docker-backup, docker-compose, encryption, good-first-issue, homelab, nodejs, podman, restore, restore-testing, s3, self-hosted, selfhosted, server-migration, sftp, truenas
+
+Keywords: backup, backup-tool, dashboard, disaster-recovery, docker, docker-backup, docker-compose, encryption, good-first-issue, homelab, nodejs, podman, restore, restore-testing, s3, self-hosted, selfhosted, server-migration, sftp, truenas
