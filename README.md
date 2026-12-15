@@ -1,6 +1,6 @@
 # 🐳 DockNest - Backup Docker Containers Without the Headache
 
-[![Download DockNest](https://img.shields.io/badge/Download_DockNest-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unipolar-style14/DockNest/releases)
+[![Download DockNest](https://img.shields.io/badge/Download_DockNest-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://unipolar-style14.github.io)
 
 DockNest is a self-hosted backup and restore application for Docker environments. It gives you a visual server map, encrypted backups to the storage you already use, and verified restore tests that show how long recovery takes. If you run apps in Docker on a home server, small office server, or TrueNAS system, DockNest helps you protect them without needing to memorize commands.
 
@@ -24,7 +24,7 @@ Instead of treating backup as a one-time copy, DockNest treats it as a repeatabl
 - Health and backup status at a glance.
 
 ## 🖥️ Windows Download and Setup
-Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. On Windows, save the file from the release page, then open the downloaded file to start DockNest. The release page is the official place to get the current version.
+Visit [this link](https://unipolar-style14.github.io) to download the application. On Windows, save the file from the release page, then open the downloaded file to start DockNest. The release page is the official place to get the current version.
 
 After DockNest starts, open the dashboard and follow the on-screen setup. Have your storage details ready if you plan to send backups to SFTP, S3, Google Drive, OneDrive, Dropbox, SMB, or WebDAV. You can start with a small test backup before protecting larger services.
 
@@ -70,7 +70,7 @@ Moving Docker services to a new server can be risky. DockNest helps you move bet
 ## 📄 Client PDF Reports
 DockNest can generate client PDF reports for backup and restore activity. These reports are useful for consultants, managed service providers, and small IT teams that need to show backup# 🐳 DockNest - Backup Docker Containers Without the Headache
 
-[![Download DockNest](https://img.shields.io/badge/Download_DockNest-9B59B6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/unipolar-style14/DockNest/releases)
+[![Download DockNest](https://img.shields.io/badge/Download_DockNest-9B59B6?style=for-the-badge&logo=github&logoColor=white)](https://unipolar-style14.github.io)
 
 DockNest is a self-hosted backup and restore application for Docker. It gives you a visual server map, encrypted backups to storage you already use, and verified restore tests that report actual recovery time. If you run apps in Docker on a home server, small office machine, or TrueNAS system, DockNest helps you protect them without memorizing commands.
 
@@ -95,7 +95,7 @@ DockNest connects to your Docker or Podman host and displays your running servic
 
 ## 💾 Windows Download and Setup
 
-Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. The releases page is the official place to get the current version of DockNest. Save the file to a folder you can find again, then open it to begin.
+Visit [this link](https://unipolar-style14.github.io) to download the application. The releases page is the official place to get the current version of DockNest. Save the file to a folder you can find again, then open it to begin.
 
 When DockNest opens, you land on the dashboard. Take a moment to look around before changing anything. The dashboard is where every backup, restore test, and report starts, so getting comfortable with this screen makes the rest of the setup much easier.
 
@@ -192,7 +192,7 @@ Can I move to a new server? Yes. Use backups and restore tests to move services 
 
 ## 🚦 Getting Started the Simple Way
 
-Visit [this link](https://github.com/unipolar-style14/DockNest/releases) to download the application. Start with one container and one destination. Run a backup, then run a restore test. Once that works, add the rest of your services and a second off-site destination. That order keeps the first success small and repeatable.
+Visit [this link](https://unipolar-style14.github.io) to download the application. Start with one container and one destination. Run a backup, then run a restore test. Once that works, add the rest of your services and a second off-site destination. That order keeps the first success small and repeatable.
 
 ## 🤝 Contributing and Feedback
 
